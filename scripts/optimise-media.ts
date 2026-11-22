@@ -49,7 +49,20 @@ type Role = keyof typeof ROLE_WIDTHS;
 // Curated set only, in a deliberate order. `id` is the output basename so
 // components never depend on the (sometimes messy) source filenames.
 // `trim` crops uniform letterbox bars baked into some phone exports.
-const IMAGE_CONFIG: { file: string; from: SourceKey; id: string; role: Role; trim?: boolean }[] = [
+// `rotate` fixes a photo saved sideways without an EXIF orientation tag.
+// `crop` centre-crops a photo to its reel's shape: every event reel is 4:5
+// portrait, so the carousels on the events page all match.
+const PORTRAIT = { aspect: 4 / 5 };
+
+const IMAGE_CONFIG: {
+  file: string;
+  from: SourceKey;
+  id: string;
+  role: Role;
+  trim?: boolean;
+  rotate?: 90 | 180 | 270;
+  crop?: { aspect: number };
+}[] = [
   // Hero — the arched stone entrance gate.
   { file: "gate-entrance.jpg", from: "legacy", id: "gate-entrance", role: "hero" },
   // Shared-area gallery reel (deliberate order: exteriors → interiors → dining → garden → setting).
@@ -87,6 +100,20 @@ const IMAGE_CONFIG: { file: string; from: SourceKey; id: string; role: Role; tri
   { file: "yoga/PHOTO-2026-09-09-08-32-51 6.jpg", from: "events", id: "yoga-9", role: "event" },
   { file: "yoga/PHOTO-2026-09-09-08-32-52 4.jpg", from: "events", id: "yoga-10", role: "event" },
   { file: "yoga/PHOTO-2026-09-09-08-32-51 3.jpg", from: "events", id: "yoga-11", role: "event" },
+  // Past event — Skincare Ritual, ordered as the afternoon ran: welcome and
+  // products → the set table → the lesson → the seasonal tasting. A landscape
+  // shoot, cropped to the same 4:5 as the yoga reel.
+  { file: "skincare/PCLA0993.jpg", from: "events", id: "skincare-1", role: "event", crop: PORTRAIT },
+  { file: "skincare/PCLA1174.jpg", from: "events", id: "skincare-2", role: "event", crop: PORTRAIT },
+  { file: "skincare/PCLA1145.jpg", from: "events", id: "skincare-3", role: "event", crop: PORTRAIT },
+  { file: "skincare/PCLA1146.jpg", from: "events", id: "skincare-4", role: "event", crop: PORTRAIT },
+  { file: "skincare/PCLA2749.jpg", from: "events", id: "skincare-5", role: "event", rotate: 270, crop: PORTRAIT },
+  { file: "skincare/PCLA2121.jpg", from: "events", id: "skincare-6", role: "event", crop: PORTRAIT },
+  { file: "skincare/PCLA2137.jpg", from: "events", id: "skincare-7", role: "event", crop: PORTRAIT },
+  { file: "skincare/PCLA2708.jpg", from: "events", id: "skincare-8", role: "event", crop: PORTRAIT },
+  { file: "skincare/PCLA1053.jpg", from: "events", id: "skincare-9", role: "event", crop: PORTRAIT },
+  { file: "skincare/PCLA1162.jpg", from: "events", id: "skincare-10", role: "event", crop: PORTRAIT },
+  { file: "skincare/PCLA1165.jpg", from: "events", id: "skincare-11", role: "event", crop: PORTRAIT },
 ];
 
 function fmtBytes(n: number): string {
@@ -118,7 +145,7 @@ async function main() {
   let totalSrc = 0;
   let totalOut = 0;
 
-  for (const { file, from, id, role, trim } of IMAGE_CONFIG) {
+  for (const { file, from, id, role, trim, rotate, crop } of IMAGE_CONFIG) {
     const srcPath = path.join(SOURCE_DIRS[from], file);
     if (!existsSync(srcPath)) {
       console.error(`✗ Missing source, skipping: ${from}/${file}`);
@@ -126,9 +153,10 @@ async function main() {
     }
 
     const raw = await readFile(srcPath);
-    const srcBuf = trim
+    let srcBuf = trim
       ? await sharp(raw, { failOn: "error" }).rotate().trim({ background: "#000000", threshold: 20 }).toBuffer()
       : raw;
+    if (rotate) srcBuf = await sharp(srcBuf, { failOn: "error" }).rotate(rotate).toBuffer();
     const srcBytes = raw.length;
     let meta: Metadata;
     try {
@@ -154,7 +182,11 @@ async function main() {
       const outPath = path.join(OUT_DIR, outName);
       const info = await sharp(srcBuf, { failOn: "error" })
         .rotate() // apply EXIF orientation, then metadata is stripped by default
-        .resize({ width, withoutEnlargement: true })
+        .resize(
+          crop
+            ? { width, height: Math.round(width / crop.aspect), fit: "cover", withoutEnlargement: true }
+            : { width, withoutEnlargement: true },
+        )
         .webp({ quality: WEBP_QUALITY, effort: 5 })
         .toFile(outPath);
       const outBytes = (await stat(outPath)).size;

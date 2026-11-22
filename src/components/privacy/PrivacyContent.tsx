@@ -1,18 +1,8 @@
 "use client";
 
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-
-const LINK = "underline underline-offset-4 decoration-stone-light hover:text-charcoal transition-colors";
-
-// Renders a notice string, turning its {{tokens}} into links. Kept here rather
-// than as markup in the translations so the copy stays plain, reviewable text.
-function rich(text: string, links: Record<string, ReactNode>): ReactNode {
-  return text.split(/(\{\{\w+\}\})/).map((part, i) => {
-    const token = part.match(/^\{\{(\w+)\}\}$/)?.[1];
-    return <Fragment key={i}>{token && token in links ? links[token] : part}</Fragment>;
-  });
-}
+import { rich, RICH_LINK as LINK } from "@/components/ui/rich";
 
 export function PrivacyContent() {
   const { t } = useLanguage();

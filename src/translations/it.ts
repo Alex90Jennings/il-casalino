@@ -104,13 +104,24 @@ export const it = {
   events: {
     heading: "Eventi passati",
     intro: "Momenti speciali vissuti insieme a Il Casino Casalino.",
-    yoga: {
-      title: "Moonlight Flow — Yoga sotto le stelle",
-      date: "Giovedì 27 agosto 2026",
-      summary: [
-        "Una serata di yoga all'aperto guidata da Tamara Molendini, insegnante di yoga, in collaborazione con Yantra Studio.",
-        "Dopo l'accoglienza alle 18:30, alle 19:00 abbiamo praticato yoga al tramonto tra il giardino e la piscina. Alle 20:00 è seguito un rituale di purificazione sotto la luce della luna, con tutto il materiale preparato e incluso, e la serata si è conclusa con un aperitivo a bordo piscina.",
-      ],
+    items: {
+      skincare: {
+        title: "Skincare Ritual — Un pomeriggio dedicato alla bellezza",
+        date: "Sabato 7 novembre 2026",
+        summary: [
+          "Il Casino Casalino ha ospitato {{ritual}}, un'esperienza dedicata alla cura di sé e al benessere, in collaborazione con {{lucia}}, Face Therapist, e {{swan}}.",
+          "Un pomeriggio all'insegna del relax e della condivisione, durante il quale gli ospiti hanno potuto scoprire le tecniche del massaggio autoliftante del viso attraverso una lezione gratuita, per poi concludere l'esperienza con un assaggio di prodotti locali e di stagione.",
+          "Un incontro in cui bellezza, benessere e sapori del territorio si sono intrecciati nella cornice de Il Casino Casalino.",
+        ],
+      },
+      yoga: {
+        title: "Moonlight Flow — Yoga sotto la luna piena",
+        date: "Giovedì 27 agosto 2026",
+        summary: [
+          "Una serata di yoga all'aperto guidata da {{tamara}}, insegnante di yoga.",
+          "Dopo l'accoglienza alle 18:30, alle 19:00 gli ospiti hanno praticato yoga al tramonto, nel giardino attorno alla piscina, aspettando il sorgere della luna piena. Alle 20:00 è seguito un cerchio di confronto sotto la luce della luna, e la serata si è conclusa con un aperitivo vegetariano a bordo piscina.",
+        ],
+      },
     },
   },
   footer: {

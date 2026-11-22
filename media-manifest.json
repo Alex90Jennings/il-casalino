@@ -512,5 +512,181 @@
         "bytes": 72574
       }
     ]
+  },
+  {
+    "source": "events/skincare/PCLA0993.jpg",
+    "id": "skincare-1",
+    "role": "event",
+    "sourceBytes": 524707,
+    "sourceWidth": 2400,
+    "sourceHeight": 1600,
+    "outputs": [
+      {
+        "file": "media/images/skincare-1-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 30490
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA1174.jpg",
+    "id": "skincare-2",
+    "role": "event",
+    "sourceBytes": 598603,
+    "sourceWidth": 2400,
+    "sourceHeight": 1600,
+    "outputs": [
+      {
+        "file": "media/images/skincare-2-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 48174
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA1145.jpg",
+    "id": "skincare-3",
+    "role": "event",
+    "sourceBytes": 541412,
+    "sourceWidth": 2400,
+    "sourceHeight": 1600,
+    "outputs": [
+      {
+        "file": "media/images/skincare-3-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 34410
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA1146.jpg",
+    "id": "skincare-4",
+    "role": "event",
+    "sourceBytes": 504970,
+    "sourceWidth": 2400,
+    "sourceHeight": 1600,
+    "outputs": [
+      {
+        "file": "media/images/skincare-4-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 31706
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA2749.jpg",
+    "id": "skincare-5",
+    "role": "event",
+    "sourceBytes": 588550,
+    "sourceWidth": 1600,
+    "sourceHeight": 2400,
+    "outputs": [
+      {
+        "file": "media/images/skincare-5-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 57216
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA2121.jpg",
+    "id": "skincare-6",
+    "role": "event",
+    "sourceBytes": 561174,
+    "sourceWidth": 2400,
+    "sourceHeight": 1600,
+    "outputs": [
+      {
+        "file": "media/images/skincare-6-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 36202
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA2137.jpg",
+    "id": "skincare-7",
+    "role": "event",
+    "sourceBytes": 417661,
+    "sourceWidth": 2400,
+    "sourceHeight": 1600,
+    "outputs": [
+      {
+        "file": "media/images/skincare-7-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 17486
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA2708.jpg",
+    "id": "skincare-8",
+    "role": "event",
+    "sourceBytes": 571991,
+    "sourceWidth": 1600,
+    "sourceHeight": 2400,
+    "outputs": [
+      {
+        "file": "media/images/skincare-8-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 27750
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA1053.jpg",
+    "id": "skincare-9",
+    "role": "event",
+    "sourceBytes": 859910,
+    "sourceWidth": 2400,
+    "sourceHeight": 1600,
+    "outputs": [
+      {
+        "file": "media/images/skincare-9-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 77092
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA1162.jpg",
+    "id": "skincare-10",
+    "role": "event",
+    "sourceBytes": 470181,
+    "sourceWidth": 1600,
+    "sourceHeight": 2400,
+    "outputs": [
+      {
+        "file": "media/images/skincare-10-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 26590
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA1165.jpg",
+    "id": "skincare-11",
+    "role": "event",
+    "sourceBytes": 621135,
+    "sourceWidth": 1600,
+    "sourceHeight": 2400,
+    "outputs": [
+      {
+        "file": "media/images/skincare-11-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 45884
+      }
+    ]
   }
 ]

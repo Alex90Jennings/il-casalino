@@ -105,13 +105,24 @@ export const en: Translations = {
   events: {
     heading: "Past events",
     intro: "Special moments shared at Il Casino Casalino.",
-    yoga: {
-      title: "Moonlight Flow — Yoga under the stars",
-      date: "Thursday 27 August 2026",
-      summary: [
-        "An evening of open-air yoga led by yoga teacher Tamara Molendini, in collaboration with Yantra Studio.",
-        "After a welcome at 18:30, we practised sunset yoga between the garden and the pool at 19:00. At 20:00 came a purification ritual under the light of the moon, with all materials prepared and included, and the evening ended with an aperitivo by the pool.",
-      ],
+    items: {
+      skincare: {
+        title: "Skincare Ritual — An afternoon devoted to beauty",
+        date: "Saturday 7 November 2026",
+        summary: [
+          "Il Casino Casalino hosted {{ritual}}, an experience devoted to self-care and wellbeing, in collaboration with {{lucia}}, Face Therapist, and {{swan}}.",
+          "An afternoon of relaxation and sharing, in which guests discovered self-lifting facial massage techniques in a free lesson, before ending the experience with a tasting of local, seasonal produce.",
+          "A gathering where beauty, wellbeing and the flavours of the land came together in the setting of Il Casino Casalino.",
+        ],
+      },
+      yoga: {
+        title: "Moonlight Flow — Yoga under the full moon",
+        date: "Thursday 27 August 2026",
+        summary: [
+          "An evening of open-air yoga led by yoga teacher {{tamara}}.",
+          "After a welcome at 18:30, at 19:00 guests practised sunset yoga in the garden around the pool, awaiting the rise of the full moon. At 20:00 came a sharing circle under the moonlight, and the evening ended with a vegetarian aperitivo by the pool.",
+        ],
+      },
     },
   },
   footer: {

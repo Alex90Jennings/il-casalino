@@ -230,30 +230,52 @@ export const ROOM_GALLERY: SharedItem[] = ROOM_ORDER.flatMap((key) =>
   ROOMS[key].videos.map((v) => ({ kind: "video" as const, ...v })),
 );
 
-// Past events — portrait phone photos, so they render in the carousel's portrait
-// shape. Ordered dusk → night, matching the optimise-media config.
+// Past events — every reel is 4:5 portrait at 900w (the skincare shoot is
+// cropped to match in optimise-media), so the events page carousels are the
+// same size. Ordered as in the optimise-media config.
 const EVENT_PORTRAIT = { width: 900, height: 1125 };
 
-function eventImg(id: string, altEn: string, altIt: string): MediaImage {
+function eventImg(id: string, caption: LocalisedText, altEn: string, altIt: string): SharedItem {
   return {
+    kind: "image",
     id,
     src: `/media/images/${id}-900.webp`,
     ...EVENT_PORTRAIT,
-    caption: { en: "Yoga under the stars", it: "Yoga sotto le stelle" },
+    caption,
     alt: { en: altEn, it: altIt },
   };
 }
 
+const YOGA_CAPTION = { en: "Yoga under the full moon", it: "Yoga sotto la luna piena" };
+const yogaImg = (id: string, en: string, it: string) => eventImg(id, YOGA_CAPTION, en, it);
+
 export const YOGA_EVENT_GALLERY: SharedItem[] = [
-  eventImg("yoga-1", "Guests meditating on the steps beside the garden at dusk", "Ospiti in meditazione sui gradini accanto al giardino al tramonto"),
-  eventImg("yoga-2", "The instructor welcoming guests by the pool", "L'insegnante accoglie gli ospiti a bordo piscina"),
-  eventImg("yoga-3", "A side stretch on yoga mats beside the pool", "Un allungamento laterale sui tappetini a bordo piscina"),
-  eventImg("yoga-4", "Guests in warrior pose on the lit terrace steps", "Ospiti nella posizione del guerriero sui gradini illuminati"),
-  eventImg("yoga-5", "Arms raised by the pool in front of the historic house", "Braccia al cielo a bordo piscina davanti alla dimora storica"),
-  eventImg("yoga-6", "Guests stretching among the garden grasses", "Ospiti che si allungano tra le erbe del giardino"),
-  eventImg("yoga-7", "Seated meditation on the lawn", "Meditazione seduta sul prato"),
-  eventImg("yoga-8", "The group seated on the terrace as evening falls", "Il gruppo seduto sulla terrazza al calar della sera"),
-  eventImg("yoga-9", "Child's pose on the lawn by candlelight", "Posizione del bambino sul prato a lume di candela"),
-  eventImg("yoga-10", "Hands joined overhead as the lights come on", "Mani giunte sopra la testa mentre si accendono le luci"),
-  eventImg("yoga-11", "Final relaxation on the steps under the night sky", "Rilassamento finale sui gradini sotto il cielo notturno"),
-].map((i) => ({ kind: "image" as const, ...i }));
+  yogaImg("yoga-1", "Guests meditating on the steps beside the garden at dusk", "Ospiti in meditazione sui gradini accanto al giardino al tramonto"),
+  yogaImg("yoga-2", "The instructor welcoming guests by the pool", "L'insegnante accoglie gli ospiti a bordo piscina"),
+  yogaImg("yoga-3", "A side stretch on yoga mats beside the pool", "Un allungamento laterale sui tappetini a bordo piscina"),
+  yogaImg("yoga-4", "Guests in warrior pose on the lit terrace steps", "Ospiti nella posizione del guerriero sui gradini illuminati"),
+  yogaImg("yoga-5", "Arms raised by the pool in front of the historic house", "Braccia al cielo a bordo piscina davanti alla dimora storica"),
+  yogaImg("yoga-6", "Guests stretching among the garden grasses", "Ospiti che si allungano tra le erbe del giardino"),
+  yogaImg("yoga-7", "Seated meditation on the lawn", "Meditazione seduta sul prato"),
+  yogaImg("yoga-8", "The group seated on the terrace as evening falls", "Il gruppo seduto sulla terrazza al calar della sera"),
+  yogaImg("yoga-9", "Child's pose on the lawn by candlelight", "Posizione del bambino sul prato a lume di candela"),
+  yogaImg("yoga-10", "Hands joined overhead as the lights come on", "Mani giunte sopra la testa mentre si accendono le luci"),
+  yogaImg("yoga-11", "Final relaxation on the steps under the night sky", "Rilassamento finale sui gradini sotto il cielo notturno"),
+];
+
+const SKINCARE_CAPTION = { en: "Skincare Ritual", it: "Skincare Ritual" };
+const skincareImg = (id: string, en: string, it: string) => eventImg(id, SKINCARE_CAPTION, en, it);
+
+export const SKINCARE_EVENT_GALLERY: SharedItem[] = [
+  skincareImg("skincare-1", "A SWAN Cosmetics gift bag, face cream and serum on a stone ledge", "Una shopper SWAN Cosmetics, crema viso e siero su una mensola in pietra"),
+  skincareImg("skincare-2", "Skincare products laid out on an antique sideboard", "Prodotti per la cura della pelle su una credenza d'epoca"),
+  skincareImg("skincare-3", "The dining room set for the lesson, a mirror at every place", "La sala da pranzo preparata per la lezione, uno specchio per ogni posto"),
+  skincareImg("skincare-4", "Table mirrors and products waiting for the guests", "Specchi da tavolo e prodotti in attesa degli ospiti"),
+  skincareImg("skincare-5", "Face therapist Lucia Candita by the fireplace", "La face therapist Lucia Candita accanto al camino"),
+  skincareImg("skincare-6", "A tray of face creams passed around the table", "Un vassoio di creme viso passato tra gli ospiti"),
+  skincareImg("skincare-7", "A drop of cream in a guest's palm", "Una goccia di crema sul palmo di un'ospite"),
+  skincareImg("skincare-8", "A guest trying a facial serum", "Un'ospite prova un siero viso"),
+  skincareImg("skincare-9", "Fragrance bottles on a painted majolica table", "Flaconi di profumo su un tavolo in maiolica dipinta"),
+  skincareImg("skincare-10", "Walnuts and seasonal fruit on a lemon-painted plate", "Noci e frutta di stagione su un piatto decorato a limoni"),
+  skincareImg("skincare-11", "A ceramic jug of water with fresh limes", "Una brocca in ceramica con acqua e lime freschi"),
+];
