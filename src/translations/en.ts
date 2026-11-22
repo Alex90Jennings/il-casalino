@@ -104,7 +104,7 @@ export const en: Translations = {
   },
   events: {
     heading: "Past events",
-    intro: "Special moments shared at Il Casino Casalino.",
+    intro: "Events hosted at Il Casino Casalino.",
     items: {
       skincare: {
         title: "Skincare Ritual — An afternoon devoted to beauty",
