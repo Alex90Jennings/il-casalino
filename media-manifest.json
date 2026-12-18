@@ -688,5 +688,405 @@
         "bytes": 45884
       }
     ]
+  },
+  {
+    "source": "events/face-yoga/6.jpg",
+    "id": "face-yoga-1",
+    "role": "event",
+    "sourceBytes": 324263,
+    "sourceWidth": 1500,
+    "sourceHeight": 2000,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-1-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 91098
+      }
+    ]
+  },
+  {
+    "source": "events/face-yoga/2.jpg",
+    "id": "face-yoga-2",
+    "role": "event",
+    "sourceBytes": 262240,
+    "sourceWidth": 1500,
+    "sourceHeight": 2000,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-2-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 79074
+      }
+    ]
+  },
+  {
+    "source": "events/face-yoga/10.jpg",
+    "id": "face-yoga-3",
+    "role": "event",
+    "sourceBytes": 295911,
+    "sourceWidth": 1500,
+    "sourceHeight": 2000,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-3-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 90800
+      }
+    ]
+  },
+  {
+    "source": "events/face-yoga/8.jpg",
+    "id": "face-yoga-4",
+    "role": "event",
+    "sourceBytes": 348861,
+    "sourceWidth": 1500,
+    "sourceHeight": 2000,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-4-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 109830
+      }
+    ]
+  },
+  {
+    "source": "events/face-yoga/3.jpg",
+    "id": "face-yoga-5",
+    "role": "event",
+    "sourceBytes": 5726847,
+    "sourceWidth": 4284,
+    "sourceHeight": 5712,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-5-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 153974
+      }
+    ]
+  },
+  {
+    "source": "events/face-yoga/5.jpg",
+    "id": "face-yoga-6",
+    "role": "event",
+    "sourceBytes": 5741864,
+    "sourceWidth": 4284,
+    "sourceHeight": 5712,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-6-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 159964
+      }
+    ]
+  },
+  {
+    "source": "events/face-yoga/9.jpg",
+    "id": "face-yoga-7",
+    "role": "event",
+    "sourceBytes": 2383381,
+    "sourceWidth": 3024,
+    "sourceHeight": 4032,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-7-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 89486
+      }
+    ]
+  },
+  {
+    "source": "events/face-yoga/11.jpg",
+    "id": "face-yoga-8",
+    "role": "event",
+    "sourceBytes": 2797240,
+    "sourceWidth": 3024,
+    "sourceHeight": 4032,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-8-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 98820
+      }
+    ]
+  },
+  {
+    "source": "events/face-yoga/7.jpg",
+    "id": "face-yoga-9",
+    "role": "event",
+    "sourceBytes": 4485019,
+    "sourceWidth": 5712,
+    "sourceHeight": 4284,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-9-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 95514
+      }
+    ]
+  },
+  {
+    "source": "events/face-yoga/1.jpg",
+    "id": "face-yoga-10",
+    "role": "event",
+    "sourceBytes": 2565504,
+    "sourceWidth": 4032,
+    "sourceHeight": 3024,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-10-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 83798
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-162.jpg",
+    "id": "chi-assaggia-1",
+    "role": "event",
+    "sourceBytes": 17533532,
+    "sourceWidth": 5985,
+    "sourceHeight": 3990,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-1-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 94728
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-32.jpg",
+    "id": "chi-assaggia-2",
+    "role": "event",
+    "sourceBytes": 14231663,
+    "sourceWidth": 3243,
+    "sourceHeight": 4864,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-2-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 121850
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-77.jpg",
+    "id": "chi-assaggia-3",
+    "role": "event",
+    "sourceBytes": 17451317,
+    "sourceWidth": 3593,
+    "sourceHeight": 5389,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-3-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 98508
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-140.jpg",
+    "id": "chi-assaggia-4",
+    "role": "event",
+    "sourceBytes": 19696215,
+    "sourceWidth": 4128,
+    "sourceHeight": 6192,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-4-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 76154
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-109.jpg",
+    "id": "chi-assaggia-5",
+    "role": "event",
+    "sourceBytes": 18228424,
+    "sourceWidth": 6192,
+    "sourceHeight": 4128,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-5-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 54518
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-117.jpg",
+    "id": "chi-assaggia-6",
+    "role": "event",
+    "sourceBytes": 21612029,
+    "sourceWidth": 6192,
+    "sourceHeight": 4128,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-6-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 105848
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-58.jpg",
+    "id": "chi-assaggia-7",
+    "role": "event",
+    "sourceBytes": 19272697,
+    "sourceWidth": 4128,
+    "sourceHeight": 6192,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-7-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 91452
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-125.jpg",
+    "id": "chi-assaggia-8",
+    "role": "event",
+    "sourceBytes": 19161820,
+    "sourceWidth": 4128,
+    "sourceHeight": 6192,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-8-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 83764
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-122.jpg",
+    "id": "chi-assaggia-9",
+    "role": "event",
+    "sourceBytes": 18649827,
+    "sourceWidth": 4128,
+    "sourceHeight": 6192,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-9-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 66296
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-154.jpg",
+    "id": "chi-assaggia-10",
+    "role": "event",
+    "sourceBytes": 18254875,
+    "sourceWidth": 4128,
+    "sourceHeight": 6192,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-10-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 53106
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-165.jpg",
+    "id": "chi-assaggia-11",
+    "role": "event",
+    "sourceBytes": 19295587,
+    "sourceWidth": 4128,
+    "sourceHeight": 6192,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-11-900.webp",
+        "width": 900,
+        "height": 1125,
+        "bytes": 60046
+      }
+    ]
+  },
+  {
+    "source": "events/yoga/PHOTO-2026-09-09-08-32-52 2.jpg",
+    "id": "yoga-cover",
+    "role": "gallery",
+    "sourceBytes": 151739,
+    "sourceWidth": 1280,
+    "sourceHeight": 1600,
+    "outputs": [
+      {
+        "file": "media/images/yoga-cover-1280.webp",
+        "width": 1280,
+        "height": 960,
+        "bytes": 58454
+      }
+    ]
+  },
+  {
+    "source": "events/skincare/PCLA1146.jpg",
+    "id": "skincare-cover",
+    "role": "gallery",
+    "sourceBytes": 504970,
+    "sourceWidth": 2400,
+    "sourceHeight": 1600,
+    "outputs": [
+      {
+        "file": "media/images/skincare-cover-1280.webp",
+        "width": 1280,
+        "height": 960,
+        "bytes": 39988
+      }
+    ]
+  },
+  {
+    "source": "events/face-yoga/7.jpg",
+    "id": "face-yoga-cover",
+    "role": "gallery",
+    "sourceBytes": 4485019,
+    "sourceWidth": 5712,
+    "sourceHeight": 4284,
+    "outputs": [
+      {
+        "file": "media/images/face-yoga-cover-1280.webp",
+        "width": 1280,
+        "height": 960,
+        "bytes": 115538
+      }
+    ]
+  },
+  {
+    "source": "events/chi-assaggia/ChiAssaggia-77.jpg",
+    "id": "chi-assaggia-cover",
+    "role": "gallery",
+    "sourceBytes": 17451317,
+    "sourceWidth": 3593,
+    "sourceHeight": 5389,
+    "outputs": [
+      {
+        "file": "media/images/chi-assaggia-cover-1280.webp",
+        "width": 1280,
+        "height": 960,
+        "bytes": 160812
+      }
+    ]
   }
 ]

@@ -105,6 +105,7 @@ export const en: Translations = {
   events: {
     heading: "Past events",
     intro: "Events hosted at Il Casino Casalino.",
+    back: "All events",
     items: {
       skincare: {
         title: "Skincare Ritual — An afternoon devoted to beauty",
@@ -121,6 +122,24 @@ export const en: Translations = {
         summary: [
           "An evening of open-air yoga led by yoga teacher {{tamara}}.",
           "After a welcome at 18:30, at 19:00 guests practised sunset yoga in the garden around the pool, awaiting the rise of the full moon. At 20:00 came a sharing circle under the moonlight, and the evening ended with a vegetarian aperitivo by the pool.",
+        ],
+      },
+      faceYoga: {
+        title: "Face Yoga — A masterclass in face yoga and facial self-massage",
+        date: "Saturday 5 December 2026",
+        summary: [
+          "A masterclass in face yoga and facial self-massage led by yoga teacher {{tamara}}.",
+          "Wrapped in the warmth of the fire burning at Casino Casalino, the participants tried facial exercises and self-massage techniques, giving an afternoon to self-care, wellbeing and natural beauty.",
+          "The experience ended with a surprise lucky dip, with a lifting facial massage as the prize.",
+        ],
+      },
+      chiAssaggia: {
+        title: "Chi assaggia? — A tasting of local wines",
+        date: "Wednesday 9 December 2026",
+        summary: [
+          "An evening of wine and good company for “Chi assaggia?” (“Who's tasting?”), the format created by Angelica Palazzo of the wine bar {{mamma}}.",
+          "Guests gathered around a table at Casino Casalino to taste three wines by {{simone}}: Truddu – Susumaniello Rosato, Truddu – Primitivo Rosso and Noscia – Francavilla Orange, served with croquettes, panzerottini, focaccia and tramezzini.",
+          "The tasting ended with an unusual pairing of the orange wine with toasted panettone and blue cheese, in an intimate, convivial atmosphere.",
         ],
       },
     },

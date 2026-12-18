@@ -17,6 +17,8 @@ export interface MediaImage {
   height: number;
   alt: LocalisedText;
   caption: LocalisedText;
+  /** Makes the slide a link while it is the active one (the events reel). */
+  href?: string;
 }
 
 export interface VideoItem {
@@ -279,3 +281,49 @@ export const SKINCARE_EVENT_GALLERY: SharedItem[] = [
   skincareImg("skincare-10", "Walnuts and seasonal fruit on a lemon-painted plate", "Noci e frutta di stagione su un piatto decorato a limoni"),
   skincareImg("skincare-11", "A ceramic jug of water with fresh limes", "Una brocca in ceramica con acqua e lime freschi"),
 ];
+
+const FACE_YOGA_CAPTION = { en: "Face Yoga", it: "Face Yoga" };
+const faceYogaImg = (id: string, en: string, it: string) => eventImg(id, FACE_YOGA_CAPTION, en, it);
+
+export const FACE_YOGA_EVENT_GALLERY: SharedItem[] = [
+  faceYogaImg("face-yoga-1", "The fire lit in the stone fireplace", "Il fuoco acceso nel camino in pietra"),
+  faceYogaImg("face-yoga-2", "The vaulted living room in the evening", "Il salone con le volte, di sera"),
+  faceYogaImg("face-yoga-3", "Oranges, sweets and a jug laid out for the guests", "Arance, dolci e una brocca preparati per le ospiti"),
+  faceYogaImg("face-yoga-4", "The wood stove glowing in the hall", "La stufa a legna accesa nell'ingresso"),
+  faceYogaImg("face-yoga-5", "Guests gathered around the table", "Le ospiti riunite attorno al tavolo"),
+  faceYogaImg("face-yoga-6", "Guests smiling at the table, mirrors in hand", "Ospiti sorridenti al tavolo, con gli specchi"),
+  faceYogaImg("face-yoga-7", "Tamara Molendini showing a face yoga exercise", "Tamara Molendini mostra un esercizio di face yoga"),
+  faceYogaImg("face-yoga-8", "Guests following the lesson in front of their mirrors", "Le ospiti seguono la lezione davanti agli specchi"),
+  faceYogaImg("face-yoga-9", "The group around the long table", "Il gruppo attorno al tavolo lungo"),
+  faceYogaImg("face-yoga-10", "A group selfie at the end of the afternoon", "Un selfie di gruppo a fine pomeriggio"),
+];
+
+const CHI_ASSAGGIA_CAPTION = { en: "Chi assaggia?", it: "Chi assaggia?" };
+const chiAssaggiaImg = (id: string, en: string, it: string) => eventImg(id, CHI_ASSAGGIA_CAPTION, en, it);
+
+export const CHI_ASSAGGIA_EVENT_GALLERY: SharedItem[] = [
+  chiAssaggiaImg("chi-assaggia-1", "The tasting table set with the evening's wines", "Il tavolo della degustazione con i vini della serata"),
+  chiAssaggiaImg("chi-assaggia-2", "Guests helping themselves to wine and focaccia", "Ospiti che si servono vino e focaccia"),
+  chiAssaggiaImg("chi-assaggia-3", "Bottles lined up among dried grasses", "Bottiglie allineate tra le spighe"),
+  chiAssaggiaImg("chi-assaggia-4", "Rosé poured from an ice bucket", "Il rosato versato dal secchiello del ghiaccio"),
+  chiAssaggiaImg("chi-assaggia-5", "The food being prepared in the kitchen", "Il cibo preparato in cucina"),
+  chiAssaggiaImg("chi-assaggia-6", "Guests around the wines under the stone arch", "Ospiti attorno ai vini sotto l'arco in pietra"),
+  chiAssaggiaImg("chi-assaggia-7", "The vaulted living room full of guests", "Il salone con le volte pieno di ospiti"),
+  chiAssaggiaImg("chi-assaggia-8", "Guests tasting by the laid table", "Ospiti che degustano accanto alla tavola apparecchiata"),
+  chiAssaggiaImg("chi-assaggia-9", "Angelica Palazzo introducing the wines", "Angelica Palazzo presenta i vini"),
+  chiAssaggiaImg("chi-assaggia-10", "The living room set for the tasting", "Il salone preparato per la degustazione"),
+  chiAssaggiaImg("chi-assaggia-11", "Small plates of crisps and crudités", "Piattini di stuzzichini e verdure"),
+];
+
+// One 4:3 cover per event for the home-page events reel (the rooms-reel shape),
+// so the home page loads four photos rather than every event's gallery.
+function eventCover(id: string, caption: LocalisedText, altEn: string, altIt: string): MediaImage {
+  return { id, src: `/media/images/${id}-1280.webp`, width: 1280, height: 960, caption, alt: { en: altEn, it: altIt } };
+}
+
+export const EVENT_COVERS = {
+  yoga: eventCover("yoga-cover", { en: "Moonlight Flow", it: "Moonlight Flow" }, "Arms raised by the pool in front of the historic house", "Braccia al cielo a bordo piscina davanti alla dimora storica"),
+  skincare: eventCover("skincare-cover", SKINCARE_CAPTION, "Table mirrors and products waiting for the guests", "Specchi da tavolo e prodotti in attesa degli ospiti"),
+  faceYoga: eventCover("face-yoga-cover", FACE_YOGA_CAPTION, "Guests around the table during the face yoga masterclass", "Le ospiti attorno al tavolo durante la masterclass di face yoga"),
+  chiAssaggia: eventCover("chi-assaggia-cover", CHI_ASSAGGIA_CAPTION, "Glasses of red wine poured behind a row of bottles", "Calici di vino rosso versati dietro una fila di bottiglie"),
+};

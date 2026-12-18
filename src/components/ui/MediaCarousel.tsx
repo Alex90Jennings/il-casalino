@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { LazyVideo } from "@/components/ui/LazyVideo";
 import { usePrefersReducedMotion } from "@/lib/reduced-motion";
@@ -111,13 +112,16 @@ export function MediaCarousel({ items, renderAbove, shape = "landscape", showCap
   }, [total]);
 
   const dragStartX = useRef<number | null>(null);
+  // A swipe that ends on a linked slide must not also follow the link.
+  const swiped = useRef(false);
   const onPointerDown = (e: React.PointerEvent) => {
     dragStartX.current = e.clientX;
   };
   const onPointerUp = (e: React.PointerEvent) => {
     if (dragStartX.current === null) return;
     const delta = e.clientX - dragStartX.current;
-    if (Math.abs(delta) > 40) {
+    swiped.current = Math.abs(delta) > 40;
+    if (swiped.current) {
       if (delta < 0) next();
       else prev();
     }
@@ -137,11 +141,15 @@ export function MediaCarousel({ items, renderAbove, shape = "landscape", showCap
           {containerW > 0 &&
             items.map((slide, i) => {
               const offset = normalizeOffset(i, current, total);
-              if (Math.abs(offset) > 2) return null;
+              // Portrait slides are narrow, so two show each side to fill the width
+              // like the landscape reels; one more is mounted off-screen so slides
+              // slide in rather than pop in at the edge.
+              const visible = portrait ? 2 : 1;
+              if (Math.abs(offset) > visible + 1) return null;
 
               const translateX = centerX + offset * (slideW + GAP);
               const isActive = offset === 0;
-              const isAdjacent = Math.abs(offset) === 1;
+              const isAdjacent = offset !== 0 && Math.abs(offset) <= visible;
 
               return (
                 <div
@@ -186,6 +194,15 @@ export function MediaCarousel({ items, renderAbove, shape = "landscape", showCap
                       />
                     )}
 
+                    {isActive && slide.kind === "image" && slide.href && (
+                      <Link
+                        href={slide.href}
+                        aria-label={slide.caption[locale]}
+                        className="absolute inset-0 z-10"
+                        draggable={false}
+                        onClick={(e) => swiped.current && e.preventDefault()}
+                      />
+                    )}
                     {isActive && slide.kind === "image" && (
                       <div
                         className="absolute inset-0 pointer-events-none"
@@ -197,7 +214,7 @@ export function MediaCarousel({ items, renderAbove, shape = "landscape", showCap
                     )}
                     {isActive && showCaptions && (
                       <div className="absolute bottom-0 left-0 right-0 flex justify-center pb-3 pointer-events-none">
-                        <span className="text-[9px] tracking-[0.22em] uppercase text-white/75 bg-charcoal/20 px-3 py-1 backdrop-blur-sm">
+                        <span className="text-[11px] md:text-[13px] tracking-[0.22em] uppercase text-white/90 bg-charcoal/25 px-4 py-1.5 backdrop-blur-sm">
                           {slide.caption[locale]}
                         </span>
                       </div>

@@ -53,6 +53,7 @@ type Role = keyof typeof ROLE_WIDTHS;
 // `crop` centre-crops a photo to its reel's shape: every event reel is 4:5
 // portrait, so the carousels on the events page all match.
 const PORTRAIT = { aspect: 4 / 5 };
+const COVER = { aspect: 4 / 3 };
 
 const IMAGE_CONFIG: {
   file: string;
@@ -114,6 +115,36 @@ const IMAGE_CONFIG: {
   { file: "skincare/PCLA1053.jpg", from: "events", id: "skincare-9", role: "event", crop: PORTRAIT },
   { file: "skincare/PCLA1162.jpg", from: "events", id: "skincare-10", role: "event", crop: PORTRAIT },
   { file: "skincare/PCLA1165.jpg", from: "events", id: "skincare-11", role: "event", crop: PORTRAIT },
+  // Past event — Face Yoga masterclass by the fire. Phone photos (HEICs
+  // converted to JPEG); 4.jpg, a closed door, is left out.
+  { file: "face-yoga/6.jpg", from: "events", id: "face-yoga-1", role: "event", crop: PORTRAIT },
+  { file: "face-yoga/2.jpg", from: "events", id: "face-yoga-2", role: "event", crop: PORTRAIT },
+  { file: "face-yoga/10.jpg", from: "events", id: "face-yoga-3", role: "event", crop: PORTRAIT },
+  { file: "face-yoga/8.jpg", from: "events", id: "face-yoga-4", role: "event", crop: PORTRAIT },
+  { file: "face-yoga/3.jpg", from: "events", id: "face-yoga-5", role: "event", crop: PORTRAIT },
+  { file: "face-yoga/5.jpg", from: "events", id: "face-yoga-6", role: "event", crop: PORTRAIT },
+  { file: "face-yoga/9.jpg", from: "events", id: "face-yoga-7", role: "event", crop: PORTRAIT },
+  { file: "face-yoga/11.jpg", from: "events", id: "face-yoga-8", role: "event", crop: PORTRAIT },
+  { file: "face-yoga/7.jpg", from: "events", id: "face-yoga-9", role: "event", crop: PORTRAIT },
+  { file: "face-yoga/1.jpg", from: "events", id: "face-yoga-10", role: "event", crop: PORTRAIT },
+  // Past event — "Chi assaggia?" wine tasting: setting → pouring → guests → food.
+  { file: "chi-assaggia/ChiAssaggia-162.jpg", from: "events", id: "chi-assaggia-1", role: "event", crop: PORTRAIT },
+  { file: "chi-assaggia/ChiAssaggia-32.jpg", from: "events", id: "chi-assaggia-2", role: "event", crop: PORTRAIT },
+  { file: "chi-assaggia/ChiAssaggia-77.jpg", from: "events", id: "chi-assaggia-3", role: "event", crop: PORTRAIT },
+  { file: "chi-assaggia/ChiAssaggia-140.jpg", from: "events", id: "chi-assaggia-4", role: "event", crop: PORTRAIT },
+  { file: "chi-assaggia/ChiAssaggia-109.jpg", from: "events", id: "chi-assaggia-5", role: "event", crop: PORTRAIT },
+  { file: "chi-assaggia/ChiAssaggia-117.jpg", from: "events", id: "chi-assaggia-6", role: "event", crop: PORTRAIT },
+  { file: "chi-assaggia/ChiAssaggia-58.jpg", from: "events", id: "chi-assaggia-7", role: "event", crop: PORTRAIT },
+  { file: "chi-assaggia/ChiAssaggia-125.jpg", from: "events", id: "chi-assaggia-8", role: "event", crop: PORTRAIT },
+  { file: "chi-assaggia/ChiAssaggia-122.jpg", from: "events", id: "chi-assaggia-9", role: "event", crop: PORTRAIT },
+  { file: "chi-assaggia/ChiAssaggia-154.jpg", from: "events", id: "chi-assaggia-10", role: "event", crop: PORTRAIT },
+  { file: "chi-assaggia/ChiAssaggia-165.jpg", from: "events", id: "chi-assaggia-11", role: "event", crop: PORTRAIT },
+  // Event covers — one photo per event for the home-page events reel, cropped
+  // to the 4:3 of that carousel's slides. Only these load on the home page.
+  { file: "yoga/PHOTO-2026-09-09-08-32-52 2.jpg", from: "events", id: "yoga-cover", role: "gallery", crop: COVER },
+  { file: "skincare/PCLA1146.jpg", from: "events", id: "skincare-cover", role: "gallery", crop: COVER },
+  { file: "face-yoga/7.jpg", from: "events", id: "face-yoga-cover", role: "gallery", crop: COVER },
+  { file: "chi-assaggia/ChiAssaggia-77.jpg", from: "events", id: "chi-assaggia-cover", role: "gallery", crop: COVER },
 ];
 
 function fmtBytes(n: number): string {

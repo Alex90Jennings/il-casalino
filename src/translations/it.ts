@@ -104,6 +104,7 @@ export const it = {
   events: {
     heading: "Eventi passati",
     intro: "Eventi ospitati a Il Casino Casalino.",
+    back: "Tutti gli eventi",
     items: {
       skincare: {
         title: "Skincare Ritual — Un pomeriggio dedicato alla bellezza",
@@ -120,6 +121,24 @@ export const it = {
         summary: [
           "Una serata di yoga all'aperto guidata da {{tamara}}, insegnante di yoga.",
           "Dopo l'accoglienza alle 18:30, alle 19:00 gli ospiti hanno praticato yoga al tramonto, nel giardino attorno alla piscina, aspettando il sorgere della luna piena. Alle 20:00 è seguito un cerchio di confronto sotto la luce della luna, e la serata si è conclusa con un aperitivo vegetariano a bordo piscina.",
+        ],
+      },
+      faceYoga: {
+        title: "Face Yoga — Masterclass di yoga e automassaggio del viso",
+        date: "Sabato 5 dicembre 2026",
+        summary: [
+          "Una masterclass di Face Yoga e automassaggio del viso guidata da {{tamara}}, insegnante di yoga.",
+          "Avvolte dal calore del camino acceso di Casino Casalino, le partecipanti hanno sperimentato esercizi di ginnastica facciale e tecniche di automassaggio, dedicando un pomeriggio alla cura di sé, al benessere e alla bellezza naturale.",
+          "L’esperienza si è conclusa con una pesca a sorpresa, con in palio un massaggio liftante al viso.",
+        ],
+      },
+      chiAssaggia: {
+        title: "Chi assaggia? — Degustazione di vini locali",
+        date: "Mercoledì 9 dicembre 2026",
+        summary: [
+          "Una serata dedicata al vino e alla convivialità, in occasione di “Chi assaggia?”, il format ideato da Angelica Palazzo della vineria {{mamma}}.",
+          "Gli ospiti si sono ritrovati attorno a un tavolo a Casino Casalino per degustare tre vini di {{simone}}: Truddu – Susumaniello Rosato, Truddu – Primitivo Rosso e Noscia – Francavilla Orange, accompagnati da crocchette, panzerottini, focacce e tramezzini.",
+          "La degustazione si è conclusa con un particolare abbinamento tra il vino orange, il panettone tostato e il formaggio erborinato, in un’atmosfera intima e conviviale.",
         ],
       },
     },

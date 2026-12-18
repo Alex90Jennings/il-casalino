@@ -1,6 +1,9 @@
 // Emits the resolved media metadata as JSON so the test suite can verify the
 // real structure/ordering at runtime (not just source patterns). Not a test file.
 import { HERO_IMAGE, SHARED_GALLERY, ROOM_GALLERY, ROOMS, ROOM_ORDER } from "../src/data/media";
+import { PAST_EVENTS } from "../src/data/events";
+import { it } from "../src/translations/it";
+import { en } from "../src/translations/en";
 
 process.stdout.write(
   JSON.stringify({
@@ -19,5 +22,13 @@ process.stdout.write(
         { icon: ROOMS[k].icon, videos: ROOMS[k].videos.map((v) => ({ id: v.id, src: v.src, poster: v.poster })) },
       ]),
     ),
+    events: PAST_EVENTS.map((e) => ({
+      key: e.key,
+      slug: e.slug,
+      cover: e.cover.src,
+      gallery: e.gallery.map((i) => i.src),
+      tokens: Object.keys(e.tokens),
+      copy: { it: it.events.items[e.key], en: en.events.items[e.key] },
+    })),
   }),
 );
