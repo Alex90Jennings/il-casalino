@@ -17,8 +17,6 @@ export interface MediaImage {
   height: number;
   alt: LocalisedText;
   caption: LocalisedText;
-  /** Makes the slide a link while it is the active one (the events reel). */
-  href?: string;
 }
 
 export interface VideoItem {
@@ -315,15 +313,3 @@ export const CHI_ASSAGGIA_EVENT_GALLERY: SharedItem[] = [
   chiAssaggiaImg("chi-assaggia-11", "Small plates of crisps and crudités", "Piattini di stuzzichini e verdure"),
 ];
 
-// One 4:3 cover per event for the home-page events reel (the rooms-reel shape),
-// so the home page loads four photos rather than every event's gallery.
-function eventCover(id: string, caption: LocalisedText, altEn: string, altIt: string): MediaImage {
-  return { id, src: `/media/images/${id}-1280.webp`, width: 1280, height: 960, caption, alt: { en: altEn, it: altIt } };
-}
-
-export const EVENT_COVERS = {
-  yoga: eventCover("yoga-cover", { en: "Moonlight Flow", it: "Moonlight Flow" }, "Arms raised by the pool in front of the historic house", "Braccia al cielo a bordo piscina davanti alla dimora storica"),
-  skincare: eventCover("skincare-cover", SKINCARE_CAPTION, "Table mirrors and products waiting for the guests", "Specchi da tavolo e prodotti in attesa degli ospiti"),
-  faceYoga: eventCover("face-yoga-cover", FACE_YOGA_CAPTION, "Guests around the table during the face yoga masterclass", "Le ospiti attorno al tavolo durante la masterclass di face yoga"),
-  chiAssaggia: eventCover("chi-assaggia-cover", CHI_ASSAGGIA_CAPTION, "Glasses of red wine poured behind a row of bottles", "Calici di vino rosso versati dietro una fila di bottiglie"),
-};

@@ -24,8 +24,6 @@ process.stdout.write(
     ),
     events: PAST_EVENTS.map((e) => ({
       key: e.key,
-      slug: e.slug,
-      cover: e.cover.src,
       gallery: e.gallery.map((i) => i.src),
       tokens: Object.keys(e.tokens),
       copy: { it: it.events.items[e.key], en: en.events.items[e.key] },

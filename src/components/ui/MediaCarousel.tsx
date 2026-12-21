@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { LazyVideo } from "@/components/ui/LazyVideo";
 import { usePrefersReducedMotion } from "@/lib/reduced-motion";
@@ -112,16 +111,13 @@ export function MediaCarousel({ items, renderAbove, shape = "landscape", showCap
   }, [total]);
 
   const dragStartX = useRef<number | null>(null);
-  // A swipe that ends on a linked slide must not also follow the link.
-  const swiped = useRef(false);
   const onPointerDown = (e: React.PointerEvent) => {
     dragStartX.current = e.clientX;
   };
   const onPointerUp = (e: React.PointerEvent) => {
     if (dragStartX.current === null) return;
     const delta = e.clientX - dragStartX.current;
-    swiped.current = Math.abs(delta) > 40;
-    if (swiped.current) {
+    if (Math.abs(delta) > 40) {
       if (delta < 0) next();
       else prev();
     }
@@ -194,15 +190,6 @@ export function MediaCarousel({ items, renderAbove, shape = "landscape", showCap
                       />
                     )}
 
-                    {isActive && slide.kind === "image" && slide.href && (
-                      <Link
-                        href={slide.href}
-                        aria-label={slide.caption[locale]}
-                        className="absolute inset-0 z-10"
-                        draggable={false}
-                        onClick={(e) => swiped.current && e.preventDefault()}
-                      />
-                    )}
                     {isActive && slide.kind === "image" && (
                       <div
                         className="absolute inset-0 pointer-events-none"

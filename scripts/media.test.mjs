@@ -187,12 +187,11 @@ test("Holidu booking integration is preserved", () => {
   assert.ok(read(`${SECTION_DIR}/BookingSection.tsx`).includes("HoliduWidget"));
 });
 
-test("every past event has a unique slug, files on disk, and copy in both languages", () => {
+test("every past event has files on disk and copy in both languages", () => {
   const { events } = dumpMedia();
   assert.ok(events.length > 0);
-  assert.equal(new Set(events.map((e) => e.slug)).size, events.length, "slugs are unique");
   for (const e of events) {
-    for (const src of [e.cover, ...e.gallery]) assert.ok(onDisk(src), `${e.key}: missing ${src}`);
+    for (const src of e.gallery) assert.ok(onDisk(src), `${e.key}: missing ${src}`);
     for (const lang of ["it", "en"]) {
       const c = e.copy[lang];
       assert.ok(c?.title && c.date && c.summary.length, `${e.key}: no ${lang} copy`);

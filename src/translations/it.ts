@@ -104,7 +104,6 @@ export const it = {
   events: {
     heading: "Eventi passati",
     intro: "Eventi ospitati a Il Casino Casalino.",
-    back: "Tutti gli eventi",
     items: {
       skincare: {
         title: "Skincare Ritual — Un pomeriggio dedicato alla bellezza",
